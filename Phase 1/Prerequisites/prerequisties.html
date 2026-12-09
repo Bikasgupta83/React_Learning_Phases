@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // let section = document.createElement("section");
+
+        // const products = ["iphone", "Sumsung", "OnePlus"]
+
+        // products.map((product) => {
+        //     section.innerHTML += `<p>${product}</p>`;
+        // })
+        // document.body.append(section);
+
+
+
+
+        let products = [];
+
+        async function getProducts() {
+            let response = await fetch("https://dummyjson.com/products");
+            let data = await response.json();
+
+            products = data.products;
+
+            renderProducts();
+        }
+
+        function renderProducts() {
+            document.body.innerHTML = products.map(product => `
+        <div>
+            <h2>${product.title}</h2>
+            <p>${product.price}</p>
+        </div>
+    `).join("");
+        }
+
+        getProducts();
+    </script>
+</body>
+
+</html>
